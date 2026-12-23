@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d1a" />
+    <meta name="description" content="Plan card rewards, track spending caps, and manage payment reminders." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Card Router + Cap Planner</title>
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section id="tab-advisor" aria-labelledby="adv-winner">
+        <article class="card hero">
+          <span class="eyebrow">BEST CARD RIGHT NOW</span>
+          <h1 id="adv-winner">—</h1>
+          <p id="adv-why" class="muted"></p>
+          <span id="adv-guard" class="pill">Ready</span>
+        </article>
+
+        <article class="card">
+          <div class="grid two">
+            <label>Category<select id="adv-cat"></select></label>
+            <label>Subcategory<select id="adv-sub"></select></label>
+          </div>
+          <div class="grid two">
+            <label>Amount (₹)<input id="adv-amt" type="number" inputmode="decimal" min="0" value="4500" /></label>
+            <label>Portal fee (₹)<input id="adv-fee" type="number" inputmode="decimal" min="0" value="0" /></label>
+          </div>
+          <label>Day of month<input id="adv-day" type="number" inputmode="numeric" min="1" max="31" value="23" /></label>
+        </article>
+
+        <article class="card">
+          <details open>
+            <summary>Card settings</summary>
+            <label>Card<select id="edit-card"></select></label>
+            <div class="grid two">
+              <label>Quarterly spend (₹)<input id="edit-qspend" type="number" min="0" step="500" /></label>
+              <label>Quarterly target (₹)<input id="edit-qtarget" type="number" min="0" step="1000" /></label>
+            </div>
+            <label>Renewal date<input id="edit-renewal" type="date" /></label>
+            <button class="btn" id="btn-save-card">Save card settings</button>
+          </details>
+        </article>
+        <div id="adv-cards"></div>
+      </section>
+
+      <section id="tab-tracker" class="hidden" aria-label="Spending tracker">
+        <article class="card hero">
+          <div class="target-row">
+            <div><span class="eyebrow">MONTHLY SPEND</span><strong id="trk-total-label">₹0</strong></div>
+            <label>Target (₹)<input id="trk-target" type="number" inputmode="numeric" min="0" value="67000" /></label>
+          </div>
+          <div class="bar"><i id="trk-target-bar"></i></div>
+        </article>
+        <article class="card">
+          <h2>Quick log expense</h2>
+          <div class="grid two">
+            <label>Card<select id="log-card"></select></label>
+            <label>Category<select id="log-cat"></select></label>
+          </div>
+          <label>Subcategory<select id="log-sub"></select></label>
+          <div class="grid two">
+            <label>Amount (₹)<input id="log-amt" type="number" inputmode="decimal" min="0" placeholder="0" /></label>
+            <label>Fee (₹)<input id="log-fee" type="number" inputmode="decimal" min="0" value="0" /></label>
+          </div>
+          <button class="btn" id="btn-log">Record expense</button>
+        </article>
+        <div id="trk-capped"></div>
+        <article class="card"><details open><summary>Telecom &amp; utilities</summary><div id="trk-util" class="list"></div></details></article>
+        <article class="card"><details open><summary>Subscriptions (monthly)</summary><div id="trk-subs" class="list"></div></details></article>
+        <article class="card"><details open><summary>Insurance &amp; i20</summary><div id="trk-extra" class="list"></div></details></article>
+      </section>
+
+      <section id="tab-alerts" class="hidden" aria-label="Alerts and backup">
+        <article class="card">
+          <h2>Reminders &amp; cap flags</h2>
+          <p class="muted">Check an item to acknowledge it for this cycle.</p>
+          <div id="alerts-list"></div>
+        </article>
+        <article class="card">
+          <h2>Backup &amp; export</h2>
+          <p class="muted">Export JSON to restore your data on another device, or CSV for spreadsheets.</p>
+          <div class="grid three actions">
+            <button class="btn" id="btn-export">Export JSON</button>
+            <button class="btn secondary" id="btn-export-csv">Export CSV</button>
+            <button class="btn secondary" id="btn-import">Import JSON</button>
+          </div>
+          <input id="file-import" type="file" accept="application/json,.json" hidden />
+          <p id="backup-status" class="muted" role="status" aria-live="polite">Saved on this device.</p>
+        </article>
+        <article class="card"><button class="btn secondary" id="btn-reset">Reset to defaults</button></article>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Primary navigation">
+      <button type="button" id="t-adv" class="active" aria-current="page">Advisor</button>
+      <button type="button" id="t-trk">Tracker</button>
+      <button type="button" id="t-alt">Alerts</button>
+    </nav>
+    <script src="./app.js" defer></script>
+    <script>
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Card Router + Cap Planner",
+  "short_name": "Card Router",
+  "description": "Plan card rewards, track spending caps, and manage payment reminders.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d1a",
+  "theme_color": "#090d1a",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
